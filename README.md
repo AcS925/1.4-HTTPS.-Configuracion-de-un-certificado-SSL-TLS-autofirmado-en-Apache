@@ -56,4 +56,36 @@ OPENSSL_ORGUNIT="Departamento de Informatica"
 OPENSSL_COMMON_NAME="practica-https.local"
 OPENSSL_EMAIL="admin@iescelia.org"
 ```
+## 1.6 Configuración de un VirtualHost con SSL/TSL en el servidor web Apache
 
+Editamos el archivo de configuración del virtual host donde queremos habilitar el tráfico HTTPS de la siguiente manera:
+
+```
+<VirtualHost *:443>
+    #ServerName practica-https.local
+    DocumentRoot /var/www/html
+    DirectoryIndex index.php index.html
+
+    SSLEngine on
+    SSLCertificateFile /etc/ssl/certs/apache-selfsigned.crt
+    SSLCertificateKeyFile /etc/ssl/private/apache-selfsigned.key
+</VirtualHost>
+```
+Ahora configuramos el host virtual para que el tráfico HTTP del puerto 80 sea redirigido a HTTPS:
+```
+<VirtualHost *:80>
+    #ServerName practica-https.local
+    DocumentRoot /var/www/html
+    DirectoryIndex index.php index.html
+
+
+    # Redirige al puerto 443 (HTTPS)
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</VirtualHost>
+```
+Una vez creados todos los scripts y archivos necesarios ejecutamos el archivo de automatización del certificado. 
+
+Si nos vamos a la URL  `https://practica-https.local` podemos comprobar que nos dirige a la web con un aviso de seguridad.
+![alt text](image-1.png)
