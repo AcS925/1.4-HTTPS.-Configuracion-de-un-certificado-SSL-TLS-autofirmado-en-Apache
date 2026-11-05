@@ -87,5 +87,10 @@ Ahora configuramos el host virtual para que el tráfico HTTP del puerto 80 sea r
 ```
 Una vez creados todos los scripts y archivos necesarios ejecutamos el archivo de automatización del certificado. 
 
-Si nos vamos a la URL  `https://practica-https.local` podemos comprobar que nos dirige a la web con un aviso de seguridad.
+Si nos vamos a la URL  `https://practica-https.local` podemos comprobar que nos dirige a la web con un aviso de seguridad, y con el protocolo HTTPS activado.
+
 ![alt text](image-1.png)
+
+Si nos vamos al apartado **detalles del certificado** podremos comprobar que se ha creado correctamente:
+
+![alt text](image-2.png)
