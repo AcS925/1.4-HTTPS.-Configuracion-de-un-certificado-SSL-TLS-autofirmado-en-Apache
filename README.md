@@ -93,4 +93,4 @@ Si nos vamos a la URL  `https://practica-https.local` podemos comprobar que nos 
 
 Si nos vamos al apartado **detalles del certificado** podremos comprobar que se ha creado correctamente:
 
-![alt text](image-2.png)
+![alt text](certificado.png)
